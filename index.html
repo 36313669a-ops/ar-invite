@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>記憶徵集所 · 卷卷邀請你</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+
+  <!-- 載入中 -->
+  <div id="loading">正在啟動 AR 相機…</div>
+
+  <!-- 掃描提示 -->
+  <div id="scan-hint">請將手機對準邀請卡</div>
+
+  <!-- 對話框 -->
+  <div id="dialog" class="hidden">
+    <div class="bubble">
+      <div class="speaker">卷卷 · 整理員</div>
+      <p id="dialog-text"></p>
+      <div id="next-hint" class="next-hint">點擊畫面繼續 ▸</div>
+    </div>
+  </div>
+
+  <!-- AR 場景 -->
+  <a-scene
+    mindar-image="imageTargetSrc: ./assets/targets.mind; autoStart: true; uiLoading: no; uiScanning: no; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 5; missTolerance: 5"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <img id="juanjuan-img" src="./assets/juanjuan.png" crossorigin="anonymous" />
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- 追蹤邀請卡（targetIndex 0 對應 targets.mind 中第一張圖） -->
+    <a-entity id="card-target" mindar-image-target="targetIndex: 0">
+
+      <!-- 卷卷：從卡片中跳出來 -->
+      <a-plane
+        id="juanjuan"
+        src="#juanjuan-img"
+        position="0 0.1 0.3"
+        width="0.6"
+        height="0.7"
+        material="transparent: true; alphaTest: 0.1"
+        scale="0.001 0.001 0.001"
+        animation__pop="property: scale; from: 0.001 0.001 0.001; to: 1 1 1; dur: 800; easing: easeOutElastic; startEvents: pop"
+        animation__jump="property: position; from: 0 -0.5 0.05; to: 0 0.1 0.3; dur: 900; easing: easeOutBounce; startEvents: pop"
+        animation__float="property: position; from: 0 0.1 0.3; to: 0 0.16 0.3; dur: 1800; dir: alternate; loop: true; easing: easeInOutSine; startEvents: float">
+      </a-plane>
+
+    </a-entity>
+  </a-scene>
+
+  <script src="app.js"></script>
+</body>
+</html>
